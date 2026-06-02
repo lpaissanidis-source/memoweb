@@ -10,31 +10,160 @@ const GAMES = [
 export default function Home() {
   const navigate = useNavigate();
   return (
-    <div style={{ fontFamily: "'Atkinson Hyperlegible', sans-serif", color: '#2B2118', background: '#FAF6EE', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 24px', boxSizing: 'border-box' }}>
-      <header style={{ textAlign: 'center', marginBottom: 56, maxWidth: 680 }}>
-        <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C84B31', marginBottom: 24 }}>Memoria · Sesión de hoy</div>
-        <h1 style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 56, fontWeight: 500, margin: '0 0 16px 0', lineHeight: 1.05, letterSpacing: '-0.02em' }}>¿Con cuál empezamos?</h1>
-        <p style={{ fontSize: 21, color: '#6B5D4E', margin: 0 }}>Elegí un ejercicio. Diez minutos alcanzan.</p>
-      </header>
+    <>
+      <style>{`
+        .home-wrap {
+          font-family: 'Atkinson Hyperlegible', sans-serif;
+          color: #2B2118;
+          background: #FAF6EE;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 48px 24px;
+          box-sizing: border-box;
+        }
+        .home-header {
+          text-align: center;
+          margin-bottom: 56px;
+          max-width: 680px;
+        }
+        .home-eyebrow {
+          font-size: 14px;
+          font-weight: 700;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #C84B31;
+          margin-bottom: 24px;
+        }
+        .home-title {
+          font-family: 'Fraunces', Georgia, serif;
+          font-size: 56px;
+          font-weight: 500;
+          margin: 0 0 16px 0;
+          line-height: 1.05;
+          letter-spacing: -0.02em;
+        }
+        .home-subtitle {
+          font-size: 21px;
+          color: #6B5D4E;
+          margin: 0;
+        }
+        .games-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+          max-width: 880px;
+          width: 100%;
+        }
+        .game-btn {
+          background: white;
+          border: 2px solid #D9CCB5;
+          border-radius: 20px;
+          padding: 36px 24px 32px;
+          cursor: pointer;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 20px;
+          min-height: 260px;
+          transition: all 200ms ease;
+          box-shadow: 0 3px 0 0 #D9CCB5;
+          font-family: inherit;
+          width: 100%;
+        }
+        .game-icon {
+          width: 92px;
+          height: 92px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 48px;
+          flex-shrink: 0;
+        }
+        .game-name {
+          font-family: 'Fraunces', Georgia, serif;
+          font-size: 28px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: #2B2118;
+          margin-bottom: 10px;
+        }
+        .game-desc {
+          font-size: 16px;
+          color: #6B5D4E;
+          line-height: 1.45;
+          margin-bottom: 14px;
+        }
+        .game-duration {
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+        }
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24, maxWidth: 880, width: '100%' }}>
-        {GAMES.map(game => (
-          <button
-            key={game.id}
-            onClick={() => navigate(game.path)}
-            style={{ background: 'white', border: '2px solid #D9CCB5', borderRadius: 20, padding: '36px 24px 32px', cursor: 'pointer', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, minHeight: 260, transition: 'all 200ms ease', boxShadow: '0 3px 0 0 #D9CCB5', fontFamily: 'inherit' }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 7px 0 0 ${game.accent}`; e.currentTarget.style.borderColor = game.accent; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 3px 0 0 #D9CCB5'; e.currentTarget.style.borderColor = '#D9CCB5'; }}
-          >
-            <div style={{ width: 92, height: 92, borderRadius: '50%', background: game.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 48 }}>{game.icon}</div>
-            <div>
-              <div style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 28, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#2B2118', marginBottom: 10 }}>{game.name}</div>
-              <div style={{ fontSize: 16, color: '#6B5D4E', lineHeight: 1.45, marginBottom: 14 }}>{game.description}</div>
-              <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: game.accent }}>{game.duration}</div>
-            </div>
-          </button>
-        ))}
+        @media (max-width: 560px) {
+          .home-title { font-size: 38px; }
+          .home-subtitle { font-size: 18px; }
+          .home-header { margin-bottom: 36px; }
+          .games-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+          }
+          .game-btn {
+            flex-direction: row;
+            text-align: left;
+            padding: 24px 20px;
+            min-height: unset;
+            gap: 16px;
+          }
+          .game-icon {
+            width: 72px;
+            height: 72px;
+            font-size: 36px;
+          }
+          .game-name { font-size: 22px; margin-bottom: 6px; }
+          .game-desc { font-size: 15px; margin-bottom: 8px; }
+        }
+      `}</style>
+
+      <div className="home-wrap">
+        <header className="home-header">
+          <div className="home-eyebrow">Memoria · Sesión de hoy</div>
+          <h1 className="home-title">¿Con cuál empezamos?</h1>
+          <p className="home-subtitle">Elegí un ejercicio. Diez minutos alcanzan.</p>
+        </header>
+
+        <div className="games-grid">
+          {GAMES.map(game => (
+            <button
+              key={game.id}
+              className="game-btn"
+              onClick={() => navigate(game.path)}
+              onMouseEnter={e => {
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.boxShadow = `0 7px 0 0 ${game.accent}`;
+                e.currentTarget.style.borderColor = game.accent;
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 3px 0 0 #D9CCB5';
+                e.currentTarget.style.borderColor = '#D9CCB5';
+              }}
+            >
+              <div className="game-icon" style={{ background: game.bg }}>{game.icon}</div>
+              <div>
+                <div className="game-name">{game.name}</div>
+                <div className="game-desc">{game.description}</div>
+                <div className="game-duration" style={{ color: game.accent }}>{game.duration}</div>
+              </div>
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
