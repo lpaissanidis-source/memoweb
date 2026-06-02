@@ -90,7 +90,7 @@ const CELEBRATIONS = [
 
 export default function Memotest() {
   const navigate = useNavigate();
-  const [screen, setScreen] = useState('home'); // 'home' | 'difficulty' | 'playing' | 'won'
+  const [screen, setScreen] = useState('start'); // 'start' | 'difficulty' | 'playing' | 'won'
   const [level, setLevel] = useState(LEVELS[0]);
   const [cards, setCards] = useState([]);
   const [flipped, setFlipped] = useState([]);
@@ -861,6 +861,24 @@ export default function Memotest() {
           </div>
         )}
 
+        {screen === 'start' && (
+          <div className="start-screen">
+            <div className="eyebrow">Memoria · Sesión de hoy</div>
+            <h1 className="pares-display start-title">Memotest</h1>
+            <p className="start-description">
+              Las cartas están dadas vuelta.<br />
+              <strong>Encontrá todas las parejas</strong> usando tu memoria.
+            </p>
+            <button
+              className="primary-button"
+              onClick={() => setScreen('difficulty')}
+            >
+              Comenzar
+            </button>
+            <p className="footnote">3 a 8 minutos · Tomate tu tiempo</p>
+          </div>
+        )}
+
         {screen === 'difficulty' && (
           <div className="difficulty-screen">
             <h1 className="pares-display difficulty-title">Elegí cómo jugar</h1>
@@ -887,7 +905,7 @@ export default function Memotest() {
             <div className="difficulty-footer">
               <button
                 className="secondary-button"
-                onClick={() => setScreen('home')}
+                onClick={() => setScreen('start')}
               >
                 Volver
               </button>
